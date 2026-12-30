@@ -21,7 +21,13 @@
 
 ![image](https://user-images.githubusercontent.com/8960704/222304198-36e18b5f-4ca4-4c2d-a684-52046c6161ee.png)
 
-## 게임 설치 방법
+## 실행 방법
+### 브라우저 (2.0)
+**[▶ 브라우저에서 바로 하기](https://develup4.github.io/2315_spy/)** (PC, 안드로이드, 아이폰)
+
+WebGL2를 지원하는 최신 브라우저가 필요합니다. PC에서는 마우스로 누르고 끌고, **마우스 휠을 아래로 굴리면 미니맵**이 열립니다. 가로 화면에 맞춰져 있어 폰은 가로로 들고 하세요.
+
+### 안드로이드 APK
 [`release/2315SPY-2.0.apk`](release/2315SPY-2.0.apk)를 안드로이드 기기에 받아 실행하면 설치됩니다. Android 7.0 이상이 필요합니다.
 
 | 버전 | 파일 | 대상 |
@@ -47,7 +53,7 @@ unity/              2013년 원작 Unity 프로젝트
   Assets/             씬, 스크립트(C#), 그림, 소리
   ProjectSettings/
 art/                원본 아트 자료 (Images, Sounds, Atlas)
-port/               2.x 버전 소스
+port/               2.x 버전 소스 (웹과 APK가 같은 코드)
   build.sh            전체 빌드 (unity/ + art/ → 웹 페이지 → APK)
   runtime/            Unity API를 흉내 낸 작은 실행 환경 (WebGL2, planck.js)
   game/               게임별 코드와 원작 스크립트 보정
@@ -56,6 +62,7 @@ port/               2.x 버전 소스
   test/               화면 점검
 release/            설치용 APK (legacy/ 는 원작)
 docs/               README 이미지
+.github/workflows/  웹 버전을 GitHub Pages에 배포 (pages.yml)
 ```
 
 ### 유료 에셋
@@ -80,7 +87,12 @@ KEYSTORE=/절대경로/release.jks KEYSTORE_PASS=비밀번호 ./build.sh
 
 서명 키는 레포에 올리지 않습니다. 새 버전을 낼 때는 `android/make.sh`의 `VC`와 `VN`을 올리세요.
 
+웹 버전만 브라우저로 확인하려면 `./build.sh web` 후 `python3 -m http.server -d build/www` 를 실행하고 http://localhost:8000 을 여세요.
+
 `build.sh` 실행 후 `python3 test/run.py test/smoke.py`로 타이틀부터 전투까지 점검합니다. 처음 한 번 `playwright install chromium`이 필요합니다.
+
+## 웹 배포
+`master`에 push하면 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)이 `port/`로 웹 버전을 빌드해 GitHub Pages에 올립니다. 처음 한 번은 저장소 **Settings > Pages > Build and deployment > Source**를 **GitHub Actions**로 바꿔야 합니다. Actions 탭의 "Deploy web to GitHub Pages"에서 직접 다시 돌릴 수도 있습니다.
 
 ## 개발 배경
 이 게임은 2013년 개발된 Unity 3D 엔진으로 작성된 `Mobile RTS Game`입니다. 삼성 소프트웨어 멤버십의 미니 프로젝트로 시작된 프로젝트로 안드로이드 기기를 타겟으로 개발된 모바일 게임입니다. 게임의 전체적인 테마는 스타크래프트에서 따왔지만, **어느 쪽도 이기지 않도록 하는 것**이 차별점입니다. 세 명의 프로그래머🧑‍💻, 한 명의 기획자🧑‍💼 그리고 가장 힘든 작업을 진행해 준 두 명의 디자이너👩‍🎨에 의해 한달만에 개발되었습니다.

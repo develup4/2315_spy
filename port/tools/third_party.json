@@ -1,0 +1,74 @@
+{
+ "023bfc31841d2f24ba7eb00462467382": {
+  "cs": "tk2dFontData"
+ },
+ "098d0427ddca8e341a649d6fc12ca1ed": {
+  "cs": "tk2dUITweenItem"
+ },
+ "14088a148d1a83e4780e3db13db5b6ca": {
+  "cs": "tk2dSlicedSprite"
+ },
+ "1b3dc54f924693f41b5cbecb267e647a": {
+  "cs": "UISprite"
+ },
+ "2a92b5d748695fd44aac9feef17ba415": {
+  "cs": "UICamera"
+ },
+ "2c5ecb5660b11414fb042fb826e03b73": {
+  "cs": "UIRoot"
+ },
+ "3d932ed487efc2f4c8b824406c968e59": {
+  "cs": "tk2dUIItem"
+ },
+ "3fac570381f34f647b768dc5a5aa1364": {
+  "cs": "tk2dSprite"
+ },
+ "4271d0dec29cc9845a75627e88f762af": {
+  "cs": "UIImageButton"
+ },
+ "4d0c51bb0b6e93049af5e88f93826e3b": {
+  "cs": "UIAtlas"
+ },
+ "53832391ed852794ba17308fbfe61d42": {
+  "cs": "tk2dUISoundItem"
+ },
+ "5d4775e89280fa044835889590a966f0": {
+  "cs": "tk2dStaticSpriteBatcher"
+ },
+ "71fd0c19c6c3ff84692e78186167fd2c": {
+  "cs": "tk2dUIManager"
+ },
+ "7d44bc69c2ca5f943b845318866dc1bd": {
+  "cs": "UIButtonSound"
+ },
+ "88907f689cb94014980290b8ee139c22": {
+  "shader": "tk2d/BlendVertexColor"
+ },
+ "994457055a9434b4aa7b65ad37262d67": {
+  "cs": "tk2dTextMesh"
+ },
+ "a5e54113e5604435b8ae87c7754f2725": {
+  "cs": "tk2dSpriteAnimator"
+ },
+ "ae942c9068183dc40a9d01f648273726": {
+  "cs": "UIPanel"
+ },
+ "c8077b76001d36d489868d20d28bddb9": {
+  "cs": "UIAnchor"
+ },
+ "d546f34a90531a14eaba82a43b05b86b": {
+  "cs": "tk2dSpriteCollectionData"
+ },
+ "d60c017246963b14c9806a06670568b5": {
+  "cs": "tk2dCamera"
+ },
+ "e4c4ff40739c7904ca26c14ffbdc4176": {
+  "cs": "UIButtonMessage"
+ },
+ "ecaffc43a5d2b1d47858e3fb687e7271": {
+  "cs": "tk2dSpriteAnimation"
+ },
+ "ed5591596df551e4c8f4b05ce88a7a07": {
+  "shader": "Unlit/Premultiplied Colored"
+ }
+}

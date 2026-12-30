@@ -20,22 +20,72 @@
 - 전체 전황이 궁금하다면 두 손가락을 오므려(Pinch Zoom) 미니맵 모드를 활성화하세요. 미니맵의 특점 지점을 눌러 그 지점으로 바로 이동할 수도 있습니다.
 
 ![image](https://user-images.githubusercontent.com/8960704/222304198-36e18b5f-4ca4-4c2d-a684-52046c6161ee.png)
-## 게임 설치 방법
-아쉽게도 마켓 출시는 이루어지지 않았습니다. Github 저장소에서 **Target** 경로의 `2315_spy.apk`를 안드로이드 기기로 옮기세요. 그리고 기기 내에서 이 파일을 실행시켜 인스톨하세요. 이 게임은 안드로이드 운영체제에서 설치가 가능하며, Galuxy S5📱(1920*1080)를 기준을 개발되었습니다.
 
+## 게임 설치 방법
+[`release/2315SPY-2.0.apk`](release/2315SPY-2.0.apk)를 안드로이드 기기에 받아 실행하면 설치됩니다. Android 7.0 이상이 필요합니다.
+
+| 버전 | 파일 | 대상 |
+|---|---|---|
+| **2.0 (2026)** | `release/2315SPY-2.0.apk` | 요즘 기기 (64비트 전용 기기 포함) |
+| 원작 (2013) | `release/legacy/2315_spy.apk` | 그 시절 기기 |
+
+원작 APK는 32비트 전용이라 Galaxy S25 같은 최신 기기에는 설치되지 않습니다. 2.0은 아직 실기기에서 검증하지 않았습니다.
 
 <img width="1019" alt="image" src="https://user-images.githubusercontent.com/8960704/220623481-e33da57f-601a-4d94-9df0-b89779c51572.png">
 
 
-# 개발 배경
+## 2.0에서 달라진 점
+![2.0 화면](docs/screenshots.png)
+
+- 원작의 씬, 그림, 소리, 수치, C# 스크립트를 변환해 최신 기기에서 돌아가는 새 실행 환경으로 옮겼습니다.
+- 원작 씬에 임시 그림으로 남아 있던 타이틀, 스테이지 선택, 유닛을 `art/`의 완성본으로 교체했습니다.
+- 완성 애니메이션이 없던 Leviathan에는 간단한 움직임을 넣었습니다.
+
+## 디렉토리 구조
+```
+unity/              2013년 원작 Unity 프로젝트
+  Assets/             씬, 스크립트(C#), 그림, 소리
+  ProjectSettings/
+art/                원본 아트 자료 (Images, Sounds, Atlas)
+port/               2.x 버전 소스
+  build.sh            전체 빌드 (unity/ + art/ → 웹 페이지 → APK)
+  runtime/            Unity API를 흉내 낸 작은 실행 환경 (WebGL2, planck.js)
+  game/               게임별 코드와 원작 스크립트 보정
+  tools/              변환 도구: 씬 내보내기, C# → JS, 묶기
+  android/            APK 껍데기(WebView)와 서명 스크립트
+  test/               화면 점검
+release/            설치용 APK (legacy/ 는 원작)
+docs/               README 이미지
+```
+
+## 빌드 방법
+Ubuntu/Debian 기준입니다. Unity는 필요 없습니다.
+
+```bash
+sudo apt install nodejs npm default-jdk-headless aapt apksigner zipalign dalvik-exchange libandroid-23-java
+cd port
+pip install -r requirements.txt
+./build.sh        # build/www 와 build/2315SPY-2.0.apk 생성
+./build.sh web    # 브라우저용 build/www 만 생성
+```
+
+따로 지정하지 않으면 테스트용 키로 서명합니다. 이미 설치한 배포판에 업데이트로 덮어쓰려면 배포판과 같은 키가 필요합니다.
+
+```bash
+KEYSTORE=/절대경로/release.jks KEYSTORE_PASS=비밀번호 ./build.sh
+```
+
+서명 키는 레포에 올리지 않습니다. 새 버전을 낼 때는 `android/make.sh`의 `VC`와 `VN`을 올리세요.
+
+`build.sh` 실행 후 `python3 test/run.py test/smoke.py`로 타이틀부터 전투까지 점검합니다. 처음 한 번 `playwright install chromium`이 필요합니다.
+
+## 개발 배경
 이 게임은 2013년 개발된 Unity 3D 엔진으로 작성된 `Mobile RTS Game`입니다. 삼성 소프트웨어 멤버십의 미니 프로젝트로 시작된 프로젝트로 안드로이드 기기를 타겟으로 개발된 모바일 게임입니다. 게임의 전체적인 테마는 스타크래프트에서 따왔지만, **어느 쪽도 이기지 않도록 하는 것**이 차별점입니다. 세 명의 프로그래머🧑‍💻, 한 명의 기획자🧑‍💼 그리고 가장 힘든 작업을 진행해 준 두 명의 디자이너👩‍🎨에 의해 한달만에 개발되었습니다.
 ![image](https://user-images.githubusercontent.com/8960704/222302801-4e87e870-8e57-49f2-9422-ccdda1f039f4.jpeg)
 
 ## 기술 스택
-- Unity 3D
-- 2D Toolkit
-- Spine
-- C#
+- 원작: Unity 3D, 2D Toolkit, NGUI, Spine, C#
+- 2.x: JavaScript, WebGL2, planck.js, Android WebView, Python(변환 도구)
 
 ## License
 GPL license

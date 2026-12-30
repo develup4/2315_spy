@@ -49,6 +49,7 @@ WebGL2를 지원하는 최신 브라우저가 필요합니다. PC에서는 마�
 
 ## 디렉토리 구조
 ```
+original/           2026-12-29까지의 원본 그대로 (고치지 않음, 아래 "원본 보관" 참고)
 unity/              2013년 원작 Unity 프로젝트
   Assets/             씬, 스크립트(C#), 그림, 소리
   ProjectSettings/
@@ -101,6 +102,9 @@ KEYSTORE=/절대경로/release.jks KEYSTORE_PASS=비밀번호 ./build.sh
 ## 기술 스택
 - 원작: Unity 3D, 2D Toolkit, NGUI, Spine, C#
 - 2.x: JavaScript, WebGL2, planck.js, Android WebView, Python(변환 도구)
+
+## 원본 보관
+[`original/`](original)은 2026년 12월 29일까지 손으로 작성한 코드와 README를 한 글자도 바꾸지 않고 보관한 곳입니다. 원래 README는 [`original/README.md`](original/README.md)에 있고, 같은 시점에 `original` 태그도 달려 있습니다. 이 폴더가 조금이라도 바뀌면 `Protect original` 검사(`.github/workflows/protect-original.yml`)가 실패하고, `CODEOWNERS`로 저장소 주인의 리뷰가 필요하게 해 두었습니다. 새로 고칠 것은 바깥 폴더에 만드세요.
 
 ## License
 GPL license

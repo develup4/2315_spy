@@ -3,6 +3,8 @@ import json,os,re,shutil
 from PIL import Image
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; T=os.path.dirname(P[:-1])+'/'
 R=T+'unity/'; B=P+'build/'; out=B+'www'; shutil.rmtree(out,ignore_errors=True); os.makedirs(out+'/a')
+# lossless WebP: the same pixels as PNG, about a third smaller to download
+def save(im,path): im.save(path,'WEBP',lossless=True,quality=80,method=5)
 b=json.load(open(B+'scenes.json'))
 used={}; KP=dict(b['paths'])
 for i,x in b['res'].items():
@@ -14,7 +16,7 @@ for i,x in b['res'].items():
             im=Image.open(R+p); 
             gray='grayScaleToAlpha: 1' in open(R+p+'.meta',errors='replace').read()
             if gray: a=im.convert('L'); im=im.convert('RGB').convert('RGBA'); im.putalpha(a)
-            im=im.convert('RGBA'); dst='a/%d.png'%n; im.save(out+'/'+dst,optimize=False); used[p]=(dst,)+im.size
+            im=im.convert('RGBA'); dst='a/%d.webp'%n; save(im,out+'/'+dst); used[p]=(dst,)+im.size
         else:
             dst='a/%d%s'%(n,os.path.splitext(p)[1].lower()); shutil.copy(R+p,out+'/'+dst); used[p]=(dst,)
     u=used[p]
@@ -24,7 +26,7 @@ for i,x in b['res'].items():
 # the committed scenes still use mid-presentation placeholders; wire in the finished art kept in Resources/Images/Output
 O=T+'art/Images/Output/'; AN=O+'캐릭터/애니메이션/'
 def addtex(key,im):
-    n=len(used); dst='a/%d.png'%n; used[key]=(dst,); im.save(out+'/'+dst); b['res'][key]={'tex':dst,'w':im.width,'h':im.height,'wrap':1}; return b['res'][key]
+    n=len(used); dst='a/%d.webp'%n; used[key]=(dst,); save(im,out+'/'+dst); b['res'][key]={'tex':dst,'w':im.width,'h':im.height,'wrap':1}; return b['res'][key]
 b['ov']={}
 for name,f in {'maindisplay_background':'UI/타이틀/title.png','maindisplay_start':'UI/타이틀/play.png','maindisplay_exit':'UI/타이틀/exit.png','stagechoice_background':'UI/스테이지 선택/stage_out/stage_out.png','stagechoice_firststage':'UI/스테이지 선택/stage_out/1 stage_out.png','stagechoice_firststagechoice':'UI/스테이지 선택/stage_out/1 stage_out.png','stagechoice_secondstage':'UI/스테이지 선택/stage_out/2 stage_out.png'}.items():
     addtex('OV_'+name,Image.open(O+f).convert('RGBA')); b['ov'][name]='OV_'+name
@@ -80,7 +82,11 @@ for i,p in KP.items():
 KEEP={}
 b['paths']=KEEP
 json.dump(b,open(out+'/data.json','w'),ensure_ascii=False,separators=(',',':'))
-js='\n'.join(open(P+f).read() for f in('runtime/unity.js','runtime/comps.js','game/spy.js','build/scripts.js','game/patch.js','runtime/boot.js'))+'\nboot('+'SPYGame'+').catch(e=>{console.error(e.stack);const l=document.getElementById("l");if(l)l.remove();const p=document.createElement("p");p.style.cssText="position:fixed;top:40%;left:8%;right:8%;text-align:center;color:#fff;font:16px/1.6 sans-serif";p.textContent=e.code==="NO_WEBGL2"?"이 브라우저에서는 게임 화면을 그릴 수 없어요 (WebGL2 필요). 최신 크롬, 엣지, 사파리, 파이어폭스에서 열어 주세요. 그래도 안 되면 브라우저 설정에서 하드웨어 가속을 켜 주세요.":"게임을 불러오지 못했어요. 새로고침해 보세요. ("+e.message+")";document.body.appendChild(p)});'
+js='\n'.join(open(P+f).read() for f in('runtime/unity.js','runtime/comps.js','game/spy.js','build/scripts.js','game/patch.js','game/guide.js','runtime/boot.js'))+'\nboot('+'SPYGame'+').catch(e=>{console.error(e.stack);for(const i of["l","m"]){const l=document.getElementById(i);if(l)l.remove()}const p=document.createElement("p");p.style.cssText="position:fixed;top:40%;left:8%;right:8%;text-align:center;color:#fff;font:16px/1.6 sans-serif";p.textContent=e.code==="NO_WEBGL2"?"이 브라우저에서는 게임 화면을 그릴 수 없어요 (WebGL2 필요). 최신 크롬, 엣지, 사파리, 파이어폭스에서 열어 주세요. 그래도 안 되면 브라우저 설정에서 하드웨어 가속을 켜 주세요.":"게임을 불러오지 못했어요. 새로고침해 보세요. ("+e.message+")";document.body.appendChild(p)});'
 open(out+'/game.js','w').write(js); shutil.copy(P+'node_modules/planck/dist/planck.min.js',out)
-open(out+'/index.html','w').write('''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>%s</title><style>html,body{margin:0;height:100%%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}#l{position:fixed;left:25%%;right:25%%;top:50%%;height:6px;background:#333;border-radius:3px}#b{height:100%%;width:0;background:#4cc3f5;border-radius:3px}</style><canvas id="c"></canvas><div id="l"><div id="b"></div></div><script src="planck.min.js"></script><script src="game.js"></script></html>'''%'2315 SPY')
+open(out+'/index.html','w').write('''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>%s</title><style>html,body{margin:0;height:100%%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}#l{position:fixed;left:25%%;right:25%%;top:50%%;height:6px;background:#333;border-radius:3px}#b{height:100%%;width:0;background:#4cc3f5;border-radius:3px}
+#m{position:fixed;left:0;right:0;top:calc(50%% + 18px);text-align:center;color:#b9d6e6;font:15px/1.5 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#guide{position:fixed;inset:0;z-index:2;display:flex;background:rgba(3,10,16,.72);overflow:auto;touch-action:auto;font:16px/1.5 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#e9f6ff;word-break:keep-all}
+#guide>div{margin:auto;max-width:560px;padding:18px 22px;box-sizing:border-box}#guide h2{margin:0 0 8px;font-size:22px;color:#7fdcff}#guide p{margin:0 0 7px}
+#guide button{font:inherit;font-weight:700;color:#04222f;background:#5fd0f2;border:0;border-radius:8px;min-height:46px;padding:8px 26px;margin:8px 10px 0 0;cursor:pointer}#guide button+button{background:#31505f;color:#e9f6ff}@media (max-height:420px){#guide{font-size:14px}#guide>div{max-width:640px;padding:10px 18px}#guide h2{font-size:19px;margin-bottom:5px}#guide p{margin-bottom:4px}#guide button{margin-top:5px}}#guide button:focus-visible{outline:3px solid #fff}</style><canvas id="c"></canvas><div id="l"><div id="b"></div></div><div id="m">불러오는 중</div><script src="planck.min.js"></script><script src="game.js"></script></html>'''%'2315 SPY')
 print('built',out)

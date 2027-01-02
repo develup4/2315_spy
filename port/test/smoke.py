@@ -1,6 +1,6 @@
 # title -> stage select -> battle: disguise, move, minimap, scroll
 def tap(x,y,t=.1): ev("touchEv(0,9,%d,%d)"%(x,y)); run(t); ev("touchEv(3,9,%d,%d)"%(x,y)); run(.3); print(x,y,ev("game.scene"))
-run(1.5); shot('a1'); run(5); tap(580,240); run(1.5); print(ev("game.scene")); shot('a3'); tap(270,180); run(1.6); print(ev("game.scene"))
+ev("localStorage.setItem('spy2315_guide','1')"); run(1.5); shot('a1'); run(5); tap(580,240); run(1.5); print(ev("game.scene")); shot('a3'); tap(270,180); run(1.6); print(ev("game.scene"))
 run(2)
 U="GameObject.Find('MainCamera')"
 W="(()=>{const o={};for(const a of agents)if(a.gameObject.map.Unit){const u=a.gameObject.map.Unit;o[a.name+':'+u.m_mode+':'+u.m_state+':'+u.m_health]=[Math.round(a.transform.position.x),Math.round(a.transform.position.z)]}return JSON.stringify(o)})()"

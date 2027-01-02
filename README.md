@@ -25,7 +25,7 @@
 ### 브라우저 (2.0)
 **[▶ 브라우저에서 바로 하기](https://develup4.github.io/2315_spy/)** (PC, 안드로이드, 아이폰)
 
-WebGL2를 지원하는 최신 브라우저가 필요합니다. PC에서는 마우스로 누르고 끌고, **마우스 휠을 아래로 굴리면 미니맵**이 열립니다. 가로 화면에 맞춰져 있어 폰은 가로로 들고 하세요.
+WebGL2를 지원하는 최신 브라우저가 필요합니다. PC에서는 마우스로 누르고 끌고, **마우스 휠을 아래로 굴리면 미니맵**이 열립니다. 가로 화면에 맞춰져 있어 폰은 가로로 들고 하세요. 첫 전투 전에 조작법이 나오고(PC에서는 H 키로 다시 보기), 한쪽이 전멸하면 전쟁을 끈 시간과 최고 기록이 나옵니다. 기록은 그 브라우저에만 남습니다.
 
 ### 안드로이드 APK
 [`release/2315SPY-2.0.apk`](release/2315SPY-2.0.apk)를 안드로이드 기기에 받아 실행하면 설치됩니다. Android 7.0 이상이 필요합니다.
@@ -90,7 +90,7 @@ KEYSTORE=/절대경로/release.jks KEYSTORE_PASS=비밀번호 ./build.sh
 
 웹 버전만 브라우저로 확인하려면 `./build.sh web` 후 `python3 -m http.server -d build/www` 를 실행하고 http://localhost:8000 을 여세요.
 
-`build.sh` 실행 후 `python3 test/run.py test/smoke.py`로 타이틀부터 전투까지 점검합니다. 처음 한 번 `playwright install chromium`이 필요합니다.
+`build.sh` 실행 후 `node test/play.mjs`로 제목부터 결과 화면까지 브라우저 없이 점검합니다. 배포 전에도 자동으로 돕니다. 실제 화면까지 보려면 `python3 test/run.py test/smoke.py`를 씁니다. 처음 한 번 `playwright install chromium`이 필요합니다.
 
 ## 웹 배포
 `master`에 push하면 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)이 `port/`로 웹 버전을 빌드해 GitHub Pages에 올립니다. 처음 한 번은 저장소 **Settings > Pages > Build and deployment > Source**를 **GitHub Actions**로 바꿔야 합니다. Actions 탭의 "Deploy web to GitHub Pages"에서 직접 다시 돌릴 수도 있습니다.

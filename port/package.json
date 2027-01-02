@@ -3,5 +3,8 @@
   "private": true,
   "dependencies": {
     "planck": "1.4.2"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
   }
 }
